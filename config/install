@@ -164,21 +164,6 @@ echo "export CLAUDE_CODE_OAUTH_TOKEN=\"$TOKEN\"" >> ~/.bashrc
 unset TOKEN
 source ~/.bashrc
 
-# install openai wrapper for vscode inline chat
-cd $HOME/Utilities
-git clone https://github.com/schmarta/claude-code-openai-server.git
-cd claude-code-openai-server/
-uv venv
-uv pip install setuptools
-uv sync
-rm .env.example
-cp $HOME/.dotfiles/claude/.env ./
-
-# create system service around wrapper
-mkdir -p ~/.config/systemd/user
-ln -sf ~/.dotfiles/claude/claude.service ~/.config/systemd/user/claude.service
-systemctl --user enable --now claude.service
-
 # PIXI ------------------------------------------------------------------------
 curl -fsSL https://pixi.sh/install.sh | sh
 source $HOME/.bashrc

@@ -81,7 +81,9 @@ flatpak --user install -y \
     org.ferdium.Ferdium \
     org.kde.haruna \
     org.speedcrunch.SpeedCrunch \
-    com.discordapp.Discord
+    com.discordapp.Discord \
+    com.thincast.client \
+    io.github.f3d_app.f3d
 
 # APPMAN ----------------------------------------------------------------------
 cd $HOME/.dotfiles/config
@@ -180,3 +182,28 @@ cp lofi-player $HOME/.local/bin
 git config --global user.email "gandres2416@gmail.com"
 git config --global user.name "gandres42"
 git config --global core.pager "less -FRX"
+
+# BACKUPS ---------------------------------------------------------------------
+# install rclone
+case "$DISTRO" in
+    (debian)
+        sudo apt install -y rclone
+    ;;
+    (fedora)
+        sudo dnf install -y rclone
+    ;;
+    (tumbleweed)
+        sudo zypper install -y rclone
+    ;;
+esac
+
+# make mount point
+sudo mkdir -p /mnt/box
+sudo chown gavin /mnt/box
+sudo chgrp gavin /mnt/box
+
+# auto mount with service
+mkdir -p $HOME/.config/systemd/user
+ln -sf $HOME/.dotfiles/backup/rclone-box.service $HOME/.config/systemd/user/rclone-box.service
+systemctl --user daemon-reload
+echo "Make sure to run 'systemctl --user enable rclone-box.service' after adding the box remote!"

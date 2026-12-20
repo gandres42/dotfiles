@@ -1,0 +1,17 @@
+[Unit]
+Description=Mount box:/Backups at /mnt/box with rclone
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount box:/Backups /mnt/box \
+    --vfs-cache-mode writes \
+    --dir-cache-time 5m \
+    --umask 022
+ExecStop=/usr/bin/fusermount3 -uz /mnt/box
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

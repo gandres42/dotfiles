@@ -6,7 +6,7 @@ After=network-online.target
 [Service]
 Type=notify
 ExecStart=/usr/bin/rclone mount box:/Backups /mnt/box \
-    --vfs-cache-mode writes \
+    --vfs-cache-mode minimal \
     --dir-cache-time 5m \
     --umask 022
 ExecStop=/usr/bin/fusermount3 -uz /mnt/box
